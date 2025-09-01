@@ -1,0 +1,52 @@
+-- Create DB and tables (MySQL 8+)
+CREATE DATABASE IF NOT EXISTS me_api_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci;
+USE me_api_db;
+
+-- Drop if you want a clean re-init (optional)
+-- DROP TABLE IF EXISTS projects;
+-- DROP TABLE IF EXISTS work;
+-- DROP TABLE IF EXISTS profile;
+
+CREATE TABLE IF NOT EXISTS profile (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  education TEXT,
+  skills TEXT,
+  links JSON,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS projects (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  profile_id INT NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  description TEXT,
+  links JSON,
+  skills TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_projects_profile FOREIGN KEY (profile_id) REFERENCES profile(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS work (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  profile_id INT NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  company VARCHAR(255),
+  description TEXT,
+  start_date DATE NULL,
+  end_date DATE NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_work_profile FOREIGN KEY (profile_id) REFERENCES profile(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Helpful indexes for filtering/searching
+CREATE INDEX IF NOT EXISTS idx_projects_profile_id ON projects(profile_id);
+CREATE INDEX IF NOT EXISTS idx_work_profile_id ON work(profile_id);
+
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'ROOT';
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'localhost' WITH GRANT OPTION;
+FLUSH PRIVILEGES;

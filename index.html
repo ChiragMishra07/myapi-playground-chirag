@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Avishi Semwal — Me-API Playground</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Avishi Semwal — Me‑API Playground</h1>
+      <nav>
+        <a href="#" id="tab-profile" class="active">Profile</a>
+        <a href="#" id="tab-projects">Projects</a>
+        <a href="#" id="tab-work">Work</a>
+        <a href="#" id="tab-search">Search</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="profile" class="view">
+        <div class="card">
+          <h2>Profile</h2>
+          <div id="profile-content">Loading...</div>
+        </div>
+        <div class="card">
+          <h2>Top Skills</h2>
+          <ul id="skills-top"></ul>
+        </div>
+      </section>
+
+      <section id="projects" class="view hidden">
+        <div class="card">
+          <h2>Projects</h2>
+          <div class="controls">
+            <input id="skill-filter" placeholder="Filter by skill (e.g., python)" />
+            <button id="filter-btn">Filter</button>
+          </div>
+          <ul id="projects-list"></ul>
+        </div>
+      </section>
+
+      <section id="work" class="view hidden">
+        <div class="card">
+          <h2>Work</h2>
+          <ul id="work-list"></ul>
+        </div>
+      </section>
+
+      <section id="search" class="view hidden">
+        <div class="card">
+          <h2>Search</h2>
+          <div class="controls">
+            <input id="search-input" placeholder="Search across profile, projects, work..." />
+            <button id="search-btn">Search</button>
+          </div>
+          <pre id="search-results" class="pre"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Backend health: <strong id="health">checking…</strong></span>
+      <span id="links"></span>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
